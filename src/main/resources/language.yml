@@ -1,0 +1,46 @@
+# SBedwarsShop 语言文件
+# 支持 & 颜色代码, {xxx} 为占位符
+
+command:
+  no-permission: "&c你没有权限使用这个命令"
+  reloaded: "&a商店配置已重新加载"
+  usage: "&e/sbwshop reload &7- 重新加载商店配置"
+
+shop:
+  index-title: "&8商店"
+  quick-buy-title: "&8快捷购买"
+  category-title: "&8{category}"
+  back-name: "&c返回 &7(右键点击)"
+  item:
+    # 商品显示名称 (当 shop.yml 没有写 display-name 时使用)
+    name: "&f{name}"
+    lore:
+      - "&7价格: {cost}"
+    tier: "&7当前等级: &e{tier}"
+    maxed: "&a已购买最高等级"
+    free: "&a免费"
+    quick-add: "&eShift+左键 &7加入快捷购买"
+    quick-remove: "&eShift+左键 &7移出快捷购买"
+  status:
+    can-buy: "&a可以购买"
+    cant-afford: "&c缺少 {missing}"
+  mode:
+    name: "&b购买模式: &f{state}"
+    stack: "&a一次买一组(铁桶)"
+    single: "&e一次买一个(岩浆桶)"
+    lore1: "&7点击切换: 一组 / 一个"
+    lore2: "&7Shift+左键 按当前模式购买"
+  message:
+    bought: "&a成功购买 &f{item}"
+    no-money: "&c材料不足, 还需要 {missing}"
+    already-max: "&c你已经拥有该商品的最高等级"
+    weight: "&c请先购买同一分类下的前置商品"
+    no-category: "&c商店还没有配置任何分类"
+    only-in-game: "&c你必须在游戏中才能打开商店"
+  currency:
+    iron: ["铁锭", "铁锭"]
+    gold: ["金锭", "金锭"]
+    diamond: ["钻石", "钻石"]
+    emerald: ["绿宝石", "绿宝石"]
+    bronze: ["铜锭", "铜锭"]
+    xp: ["经验", "经验"]

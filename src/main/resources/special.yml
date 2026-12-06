@@ -1,0 +1,185 @@
+### SBedwarsShop / 特殊道具(追加到 rel/shop.yml 的"道具"分类里) ###
+###
+### 这些商品会追加到已有分类(默认 usefulstuff 道具分类), 不新开分类.
+### require-item 绑定 SBedwarsItem 的道具 id: 道具没装/被关掉时这条商品自动隐藏.
+### 购买时执行 buy-cmds 里的 sbwitem give {player} <id>, 发出去的就是可右键使用的道具.
+### row / column 都从 1 开始(column 2..8 是商店的中间列, 第 1 列与第 9 列留空).
+###
+### 图标沿用原版 BedwarsRel 商店的材质:
+###   神秘之物(救援平台)=烈焰棒  陷阱=线  守卫墙=砖块  TNT羊=刷怪蛋
+###   回城卷轴=火药  追踪器=指南针  剑气立场=海晶碎片  搭桥蛋=鸡蛋
+
+categories:
+  special:
+    target: 'usefulstuff,utility'
+    offers:
+
+      # 神秘之物 -> 紧急救援平台(烈焰棒 + 粘液块平台)
+      'offer1':
+        require-item: rescue_platform
+        row: 5
+        column: 2
+        price:
+          - type: 'GOLD_INGOT'
+            amount: 15
+        item:
+          type: 'BLAZE_ROD'
+          name: '&f神秘之物'
+          lore:
+            - '&7用途未知'
+            - '&a右键使用: 在脚下铺一块粘液块平台'
+        buy-cmds:
+          - 'sbwitem give {player} rescue_platform'
+
+      # 陷阱
+      'offer2':
+        require-item: trap
+        row: 5
+        column: 3
+        price:
+          - type: 'GOLD_INGOT'
+            amount: 3
+        item:
+          type: 'STRING'
+          name: '&f陷阱'
+          lore:
+            - '&7困住偷家的敌人'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} trap'
+
+      # 守卫墙 -> 保护墙(砖块墙)
+      'offer3':
+        require-item: protection_wall
+        row: 5
+        column: 4
+        price:
+          - type: 'IRON_INGOT'
+            amount: 32
+        item:
+          type: 'BRICK'
+          name: '&4守卫墙'
+          lore:
+            - '&7在面前立起一堵砖墙'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} protection_wall'
+
+      # TNT 羊
+      'offer4':
+        require-item: tnt_sheep
+        row: 5
+        column: 5
+        price:
+          - type: 'DIAMOND'
+            amount: 10
+        item:
+          type: 'MONSTER_EGG'
+          data: 91
+          name: '&cTNT羊'
+          lore:
+            - '&7放出一只驮着 TNT 的羊, 追着敌人跑'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} tnt_sheep'
+
+      # 回城卷轴
+      'offer5':
+        require-item: warp_powder
+        row: 5
+        column: 6
+        price:
+          - type: 'DIAMOND'
+            amount: 1
+        item:
+          type: 'SULPHUR'
+          name: '&b回城卷轴'
+          lore:
+            - '&7立刻传送回己方基地'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} warp_powder'
+
+      # 追踪器
+      'offer6':
+        require-item: tracker
+        row: 5
+        column: 7
+        price:
+          - type: 'GOLD_INGOT'
+            amount: 5
+        item:
+          type: 'COMPASS'
+          name: '&e追踪器'
+          lore:
+            - '&7显示最近敌人的方向'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} tracker'
+
+      # 剑气立场 -> 竖盾挡箭
+      'offer7':
+        require-item: arrow_blocker
+        row: 5
+        column: 8
+        price:
+          - type: 'DIAMOND'
+            amount: 3
+        item:
+          type: 'PRISMARINE_SHARD'
+          name: '&3剑气立场'
+          lore:
+            - '&7在原地张开一面挡箭的力场'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} arrow_blocker'
+
+      # 搭桥蛋
+      'offer8':
+        require-item: bridge_egg
+        row: 6
+        column: 2
+        price:
+          - type: 'DIAMOND'
+            amount: 5
+        item:
+          type: 'EGG'
+          name: '&a搭桥蛋'
+          lore:
+            - '&7扔出去, 落地后自动铺一座桥'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} bridge_egg'
+
+      # 防爆玻璃(hyt 道具): 能挖, 炸不掉
+      'offer9':
+        require-item: explosion_proof
+        row: 6
+        column: 3
+        price:
+          - type: 'IRON_INGOT'
+            amount: 10
+        item:
+          type: 'GLASS'
+          name: '&b防爆玻璃'
+          lore:
+            - '&7放在准星指着的方块上, 爆炸炸不坏'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} explosion_proof'
+      # 烈焰弹 -> 可投掷火球(不破坏方块, 不烧伤自己)
+      'offer10':
+        require-item: throwable_fireball
+        row: 6
+        column: 4
+        price:
+          - type: 'GOLD_INGOT'
+            amount: 12
+        item:
+          type: 'FIREBALL'
+          name: '&6烈焰弹'
+          lore:
+            - '&7扔出一个烈焰弹, 落地爆炸'
+            - '&a右键使用'
+        buy-cmds:
+          - 'sbwitem give {player} throwable_fireball'

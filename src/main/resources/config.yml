@@ -1,0 +1,58 @@
+# SBedwarsShop 主配置
+# 两套商店配置分别放在 1058/shop.yml 和 rel/shop.yml, 由下面的 shop-mode 决定用哪一套
+# 提示文字请修改 language.yml
+
+# 商店风格
+# bedwars1058 -> 使用 1058/shop.yml (分类 + 多档位升级 + 快速购买)
+# bedwarsrel  -> 使用 rel/shop.yml (BedwarsRel 风格分类 + offers, 坐标排版)
+shop-mode: bedwars1058
+
+# 是否接管 ScreamingBedwars 自带的商店 NPC
+# true  -> 右键任意 BedWars 商店时会打开本插件的商店界面
+# false -> 只有本插件生成的商店村民才会打开本商店
+override-bedwars-shop: true
+
+# Shift 购买模式按钮 (床战原版商店右下角的铁桶)
+# shift-mode-button: false -> 不显示按钮, Shift 点击永远按 shift-mode-default 的模式购买
+# shift-mode-button: true  -> 在商店界面右下角显示铁桶/岩浆桶, 玩家点击可切换
+shift-mode-button: false
+# 默认模式(没有点过按钮时): true = 铁桶(一次买一组, 最多 64), false = 岩浆桶(买到材料不够为止)
+shift-mode-default: true
+
+# 商店村民设置(全局默认值, 单张地图 / 单个 NPC 的覆盖写在 npc.yml)
+npc:
+  # 是否让商店村民固定不动 (关闭 AI, 不会被推动/走动)
+  stationary: true
+  # 是否让商店村民无法被攻击 (无敌)
+  invulnerable: true
+  # 是否让村民倒立: 原版 Dinnerbone 彩蛋, 模型会上下颠倒
+  upside-down: true
+# 价格货币
+# auto -> 检测到 SBedwarsXP 且当前地图开启了经验模式时, 价格自动显示/扣除经验
+# true -> 永远用经验计价 (需要 SBedwarsXP)
+# false -> 永远用铁/金/钻石/绿宝石计价
+xp-price: auto
+
+# 经验价格换算表 (仅在经验计价时生效)
+# 含义: 1 个该货币 = 多少点经验; 例如 iron: 1 表示 1 个铁锭卖 1 经验
+# 留空(整段删掉)时会自动读取 SBedwarsXP 的 XP 表
+xp-rate:
+  bronze: 1
+  iron: 1
+  gold: 10
+  diamond: 100
+  emerald: 100
+
+# 提示开关
+# buy: false  -> 不显示左下角的 "成功购买 xxx" 提示(音效照旧)
+messages:
+  buy: true
+
+# 商品替换: 买到的原版物品直接换成 SBedwarsItem 的道具(需要装 SBedwarsItem)
+# 格式: 原版材质名: 道具 id
+# 例如把商店里卖的 TNT 换成道具系统的自动点燃 TNT, 这样它才会走道具的冷却/权限/爆炸参数
+item-replacements:
+  TNT: auto_tnt
+  EGG: bridge_egg
+# 调试: 启动时把每个分类/商品的槽位与价格打印到控制台, 便于检查 shop.yml 的位置配置
+debug-dump: false

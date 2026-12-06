@@ -1,0 +1,16 @@
+name: SBedwarsShop
+main: cn.mcyyt.sbedwarsshop.Main
+version: ${version}
+authors: [NanChi765]
+description: Shop Addon for ScreamingBedwars - Visit mc.mcyyt.cn for more info
+website: mc.mcyyt.cn
+softdepend: [BedWars, SBedwarsAddon, SBedwarsXP, ProtocolLib]
+commands:
+  sbedwarsshop:
+    description: SBedwarsShop main command
+    aliases: [sbwshop, shopadmin]
+    usage: /sbwshop reload
+permissions:
+  sbedwarsshop.reload:
+    description: Reload shop config
+    default: op

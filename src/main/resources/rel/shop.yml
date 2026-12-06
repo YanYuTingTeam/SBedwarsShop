@@ -1,0 +1,931 @@
+### SBedwarsShop / rel 模式商店配置 ###
+### 第一排是分类图标, 第二排玻璃板, 第三~六排是商品 ###
+### 全部使用 row + column(都从 1 开始), slot = (row - 1) * 9 + (column - 1) ###
+### quickbuy = 快捷购买, 已替换原来的 exp(经验兑换) 分类 ###
+shop-settings:
+  index-size: 54
+  back-slot: 49
+  back-item: {type: BARRIER}
+categories:
+  quickbuy:
+    row: 1
+    column: 1
+    item: WATCH
+    name: §8§l快捷购买
+    lore: [§7常用物品快速购买]
+    offers:
+      offer1:
+        name: §f皮革帽子
+        row: 3
+        column: 2
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_HELMET
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer2:
+        name: §f皮革外套
+        row: 3
+        column: 3
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_CHESTPLATE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer3:
+        name: §f皮革裤子
+        row: 3
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_LEGGINGS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer4:
+        name: §f皮革靴子
+        row: 3
+        column: 5
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_BOOTS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer5:
+        name: §f§b青铜短剑
+        row: 3
+        column: 6
+        price:
+        - {type: IRON_INGOT, amount: 5}
+        reward:
+        - type: WOOD_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b青铜短剑
+            enchants: {KNOCKBACK: 1}
+            internal: H4sIAAAAAAAA/+NiYOBkEHIsKSnKTCotSfXNT8lMy0wtKuZiYGBgYmHgCA31dPHNLy5RF3hUrDV54SEWBk6QkE9qYnFJVs8T94PKj7nYGNgcc/NL80ocGCCAg4EXbqJfYm4qg2B6al5qUWayXm5ihUdqYk5JBjMDp39BalFiSWZ+HkQLC1glD0RawSk/r7QYKAp3AAOHhbmZqYmxkSEHkhMQonBHHFDA4QgRmCMSS0oSk7NdEnMT01NxuUMAIq0QlJpSmgyRBADgs9MGKwEAAA==
+      offer6:
+        name: §f§b铁齿剑
+        row: 3
+        column: 7
+        price:
+        - {type: GOLD_INGOT, amount: 1}
+        reward:
+        - type: STONE_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b铁齿剑
+            enchants: {DAMAGE_ALL: 1}
+      offer7:
+        name: §f弓
+        row: 3
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_INFINITE: 1}
+      offer8:
+        name: §f箭
+        row: 4
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - {type: ARROW, amount: 1}
+      offer9:
+        name: §f熟猪排
+        row: 4
+        column: 3
+        price:
+        - {type: IRON_INGOT, amount: 4}
+        reward:
+        - {type: GRILLED_PORK, amount: 2}
+      offer10:
+        name: §f金苹果
+        row: 4
+        column: 4
+        price:
+        - {type: GOLD_INGOT, amount: 2}
+        reward:
+        - {type: GOLDEN_APPLE, amount: 1}
+      offer11:
+        name: §f砂岩
+        row: 4
+        column: 5
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - {type: SANDSTONE, amount: 2, damage: 2}
+      offer12:
+        name: §f末地石
+        row: 4
+        column: 6
+        price:
+        - {type: IRON_INGOT, amount: 7}
+        reward:
+        - {type: ENDER_STONE, amount: 1}
+      offer13:
+        name: §f石镐
+        row: 4
+        column: 7
+        price:
+        - {type: IRON_INGOT, amount: 4}
+        reward:
+        - type: STONE_PICKAXE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {DIG_SPEED: 1}
+      offer14:
+        name: §f铁镐
+        row: 4
+        column: 8
+        price:
+        - {type: GOLD_INGOT, amount: 4}
+        reward:
+        - type: IRON_PICKAXE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {DIG_SPEED: 1}
+      offer15:
+        name: §c防爆玻璃
+        row: 5
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 2}
+        reward:
+        - type: GLASS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §c防爆玻璃
+            lore: [§7TNT无法炸破, §7但是又很容易被拆掉, '§7ps:他并不能保护别的方块被炸']
+      offer16:
+        name: §f箱子
+        row: 5
+        column: 3
+        price:
+        - {type: GOLD_INGOT, amount: 1}
+        reward:
+        - {type: CHEST, amount: 1}
+      offer17:
+        name: §f梯子
+        row: 5
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - {type: LADDER, amount: 1}
+      offer18:
+        name: §f萤石
+        row: 5
+        column: 5
+        price:
+        - {type: IRON_INGOT, amount: 15}
+        reward:
+        - {type: GLOWSTONE, amount: 4}
+      offer19:
+        name: §fTNT
+        row: 5
+        column: 6
+        price:
+        - {type: DIAMOND, amount: 2}
+        - {type: IRON_INGOT, amount: 88}
+        reward:
+        - {type: TNT, amount: 1}
+      offer20:
+        name: §f药水
+        row: 5
+        column: 7
+        price:
+        - {type: GOLD_INGOT, amount: 3}
+        reward:
+        - {type: POTION, amount: 1, damage: 8197}
+      offer21:
+        name: §f药水
+        row: 5
+        column: 8
+        price:
+        - {type: GOLD_INGOT, amount: 7}
+        reward:
+        - {type: POTION, amount: 1, damage: 8194}
+      offer22:
+        name: §f蛋糕
+        row: 6
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - {type: CAKE, amount: 8}
+      offer23:
+        name: §a坚毅之靴
+        row: 6
+        column: 3
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - type: IRON_BOOTS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §a坚毅之靴
+            lore: [§7据说穿上可以反击退哦]
+      offer24:
+        name: §f钓鱼竿
+        row: 6
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 8}
+        reward:
+        - {type: FISHING_ROD, amount: 1}
+  armor:
+    row: 1
+    column: 2
+    item: DIAMOND_CHESTPLATE
+    name: '&f盔甲'
+    lore: ['&7点击这里， 购买一些装备保护你!']
+    offers:
+      offer1:
+        name: §f皮革帽子
+        row: 3
+        column: 2
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_HELMET
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer2:
+        name: §f皮革外套
+        row: 3
+        column: 3
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_CHESTPLATE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer3:
+        name: §f皮革裤子
+        row: 3
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_LEGGINGS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer4:
+        name: §f皮革靴子
+        row: 3
+        column: 5
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: LEATHER_BOOTS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: LEATHER_ARMOR
+            enchants: {PROTECTION_ENVIRONMENTAL: 1}
+      offer5:
+        name: §a坚毅之靴
+        row: 3
+        column: 6
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - type: IRON_BOOTS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §a坚毅之靴
+            lore: [§7据说穿上可以反击退哦]
+      offer6:
+        name: §f锁链胸甲
+        row: 3
+        column: 7
+        price:
+        - {type: GOLD_INGOT, amount: 7}
+        reward:
+        - type: CHAINMAIL_CHESTPLATE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {PROTECTION_ENVIRONMENTAL: 2}
+      offer7:
+        name: §a幻灵盔
+        row: 3
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 2}
+        reward:
+        - type: GOLD_HELMET
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §a幻灵盔
+            enchants: {PROTECTION_ENVIRONMENTAL: 2}
+      offer8:
+        name: §a幻灵甲
+        row: 4
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 5}
+        reward:
+        - type: GOLD_CHESTPLATE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §a幻灵甲
+            enchants: {PROTECTION_ENVIRONMENTAL: 5}
+      offer9:
+        name: §a幻灵裤
+        row: 4
+        column: 3
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - type: GOLD_LEGGINGS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §a幻灵裤
+            enchants: {PROTECTION_ENVIRONMENTAL: 3}
+      offer10:
+        name: §a幻灵靴
+        row: 4
+        column: 4
+        price:
+        - {type: DIAMOND, amount: 1}
+        - {type: GOLD_INGOT, amount: 5}
+        reward:
+        - type: GOLD_BOOTS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §a幻灵靴
+            enchants: {PROTECTION_ENVIRONMENTAL: 2}
+      offer11:
+        name: §e真·幻灵盔
+        row: 4
+        column: 5
+        price:
+        - {type: DIAMOND, amount: 5}
+        reward:
+        - type: DIAMOND_HELMET
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §e真·幻灵盔
+            enchants: {WATER_WORKER: 1, OXYGEN: 1, PROTECTION_PROJECTILE: 1}
+      offer12:
+        name: §e真·幻灵甲
+        row: 4
+        column: 6
+        price:
+        - {type: DIAMOND, amount: 10}
+        reward:
+        - type: DIAMOND_CHESTPLATE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §e真·幻灵甲
+            enchants: {PROTECTION_EXPLOSIONS: 1, PROTECTION_PROJECTILE: 1, THORNS: 1}
+      offer13:
+        name: §e真·幻灵裤
+        row: 4
+        column: 7
+        price:
+        - {type: DIAMOND, amount: 8}
+        reward:
+        - type: DIAMOND_LEGGINGS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §e真·幻灵裤
+            enchants: {PROTECTION_FIRE: 1, PROTECTION_EXPLOSIONS: 1, THORNS: 1}
+      offer14:
+        name: §e真·幻灵靴
+        row: 4
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 5}
+        reward:
+        - type: DIAMOND_BOOTS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §e真·幻灵靴
+            enchants: {DEPTH_STRIDER: 1, PROTECTION_FALL: 1}
+  swords:
+    row: 1
+    column: 3
+    item: DIAMOND_SWORD
+    name: 武器
+    lore: ['&7拿起武器加入战斗吧!']
+    offers:
+      offer1:
+        name: §f木棍
+        row: 3
+        column: 2
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - type: STICK
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {KNOCKBACK: 1}
+      offer2:
+        name: §f§b青铜短剑
+        row: 3
+        column: 3
+        price:
+        - {type: IRON_INGOT, amount: 5}
+        reward:
+        - type: WOOD_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b青铜短剑
+            enchants: {KNOCKBACK: 1}
+            internal: H4sIAAAAAAAA/+NiYOBkEHIsKSnKTCotSfXNT8lMy0wtKuZiYGBgYmHgCA31dPHNLy5RF3hUrDV54SEWBk6QkE9qYnFJVs8T94PKj7nYGNgcc/NL80ocGCCAg4EXbqJfYm4qg2B6al5qUWayXm5ihUdqYk5JBjMDp39BalFiSWZ+HkQLC1glD0RawSk/r7QYKAp3AAOHhbmZqYmxkSEHkhMQonBHHFDA4QgRmCMSS0oSk7NdEnMT01NxuUMAIq0QlJpSmgyRBADgs9MGKwEAAA==
+      offer3:
+        name: §f钓鱼竿
+        row: 3
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 8}
+        reward:
+        - {type: FISHING_ROD, amount: 1}
+      offer4:
+        name: §f§b铁齿剑
+        row: 3
+        column: 5
+        price:
+        - {type: GOLD_INGOT, amount: 1}
+        reward:
+        - type: STONE_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b铁齿剑
+            enchants: {DAMAGE_ALL: 1}
+      offer5:
+        name: §f§b青锋剑
+        row: 3
+        column: 6
+        price:
+        - {type: GOLD_INGOT, amount: 3}
+        reward:
+        - type: STONE_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b青锋剑
+            enchants: {DAMAGE_ALL: 2}
+      offer6:
+        name: §f§b龙泉剑
+        row: 3
+        column: 7
+        price:
+        - {type: GOLD_INGOT, amount: 7}
+        reward:
+        - type: STONE_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b龙泉剑
+            enchants: {DAMAGE_ALL: 3}
+      offer7:
+        name: §f§b游龙剑
+        row: 3
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - type: IRON_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§b游龙剑
+            enchants: {LOOT_BONUS_MOBS: 1}
+      offer8:
+        name: §f§e§l碧玉剑
+        row: 4
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 4}
+        reward:
+        - type: DIAMOND_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§e§l碧玉剑
+            enchants: {LOOT_BONUS_MOBS: 1}
+      offer9:
+        name: §f§c§l北斗七星剑
+        row: 4
+        column: 3
+        price:
+        - {type: DIAMOND, amount: 6}
+        reward:
+        - type: GOLD_SWORD
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §f§c§l北斗七星剑
+            enchants: {LOOT_BONUS_MOBS: 1}
+            internal: H4sIAAAAAAAA/+NiYOBkEHIsKSnKTCotSfXNT8lMy0wtKuZiYGBgZGHgCA31dPHNLy65eUinZYv3FSUWBk6QkE9qYnHJL0n7Tfduzg5gY2BzzM0vzStxULMIfN0qt4ODgRduol9ibiqDSHpqXmpRZrJeYklJYnK2S2JuYnoqMwOnf0FqUWJJZn4e0DYGDgYWsGJe59LikvxcBYgqBgYAt2M3haMAAAA=
+  bows:
+    row: 1
+    column: 4
+    item: '261'
+    name: '&f弓与箭'
+    lore: ['&7箭上弓弦，敌命已定!']
+    offers:
+      offer1:
+        name: §f弓
+        row: 3
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_INFINITE: 1}
+      offer2:
+        name: §f弓
+        row: 3
+        column: 3
+        price:
+        - {type: DIAMOND, amount: 7}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_DAMAGE: 1, ARROW_INFINITE: 1}
+      offer3:
+        name: §f弓
+        row: 3
+        column: 4
+        price:
+        - {type: DIAMOND, amount: 11}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_DAMAGE: 2, ARROW_INFINITE: 1}
+      offer4:
+        name: §f弓
+        row: 3
+        column: 5
+        price:
+        - {type: DIAMOND, amount: 13}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_DAMAGE: 3, ARROW_INFINITE: 1}
+      offer5:
+        name: §f弓
+        row: 3
+        column: 6
+        price:
+        - {type: DIAMOND, amount: 15}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_DAMAGE: 3, ARROW_INFINITE: 1, ARROW_KNOCKBACK: 1}
+      offer6:
+        name: §f弓
+        row: 3
+        column: 7
+        price:
+        - {type: DIAMOND, amount: 16}
+        reward:
+        - type: BOW
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {ARROW_DAMAGE: 1, ARROW_FIRE: 1, ARROW_INFINITE: 1}
+      offer7:
+        name: §f箭
+        row: 3
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - {type: ARROW, amount: 1}
+  eat:
+    row: 1
+    column: 5
+    item: GRILLED_PORK
+    name: '&f食物'
+    lore: ['&7我承认你很厉害， 但是撑死总比饿死好.']
+    offers:
+      offer1:
+        name: §f熟猪排
+        row: 3
+        column: 2
+        price:
+        - {type: IRON_INGOT, amount: 4}
+        reward:
+        - {type: GRILLED_PORK, amount: 2}
+      offer2:
+        name: §f金苹果
+        row: 3
+        column: 3
+        price:
+        - {type: GOLD_INGOT, amount: 2}
+        reward:
+        - {type: GOLDEN_APPLE, amount: 1}
+      offer3:
+        name: §f蛋糕
+        row: 3
+        column: 4
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - {type: CAKE, amount: 8}
+  blocks:
+    row: 1
+    column: 6
+    item: SANDSTONE
+    name: '&f方块与镐头'
+    lore: ['&7为了守护床和队友!']
+    offers:
+      offer1:
+        name: §f砂岩
+        row: 3
+        column: 2
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - {type: SANDSTONE, amount: 2, damage: 2}
+      offer2:
+        name: §f末地石
+        row: 3
+        column: 3
+        price:
+        - {type: IRON_INGOT, amount: 7}
+        reward:
+        - {type: ENDER_STONE, amount: 1}
+      offer3:
+        name: §f浮冰
+        row: 3
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 8}
+        reward:
+        - {type: PACKED_ICE, amount: 1}
+      offer4:
+        name: §f萤石
+        row: 3
+        column: 5
+        price:
+        - {type: IRON_INGOT, amount: 15}
+        reward:
+        - {type: GLOWSTONE, amount: 4}
+      offer5:
+        name: §f梯子
+        row: 3
+        column: 6
+        price:
+        - {type: IRON_INGOT, amount: 1}
+        reward:
+        - {type: LADDER, amount: 1}
+      offer6:
+        name: §f蜘蛛网
+        row: 3
+        column: 7
+        price:
+        - {type: GOLD_INGOT, amount: 9}
+        - {type: IRON_INGOT, amount: 9}
+        reward:
+        - {type: WEB, amount: 1}
+      offer7:
+        name: §c防爆玻璃
+        row: 3
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 2}
+        reward:
+        - type: GLASS
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §c防爆玻璃
+            lore: [§7TNT无法炸破, §7但是又很容易被拆掉, '§7ps:他并不能保护别的方块被炸']
+      offer8:
+        name: §f箱子
+        row: 4
+        column: 2
+        price:
+        - {type: GOLD_INGOT, amount: 1}
+        reward:
+        - {type: CHEST, amount: 1}
+      offer9:
+        name: §f末影箱
+        row: 4
+        column: 3
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - {type: ENDER_CHEST, amount: 1}
+      offer10:
+        name: §f石镐
+        row: 4
+        column: 4
+        price:
+        - {type: IRON_INGOT, amount: 4}
+        reward:
+        - type: STONE_PICKAXE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {DIG_SPEED: 1}
+      offer11:
+        name: §f铁镐
+        row: 4
+        column: 5
+        price:
+        - {type: GOLD_INGOT, amount: 4}
+        reward:
+        - type: IRON_PICKAXE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {DIG_SPEED: 1}
+      offer12:
+        name: §f金镐
+        row: 4
+        column: 6
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - type: GOLD_PICKAXE
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            enchants: {DIG_SPEED: 1}
+  usefulstuff:
+    row: 1
+    column: 7
+    item: TNT
+    name: '&f道具'
+    lore: ['&7走过路过不要错过啊，守家杀人必备神器都在这里!']
+    offers:
+      offer1:
+        name: §fTNT
+        row: 3
+        column: 2
+        price:
+        - {type: DIAMOND, amount: 2}
+        - {type: IRON_INGOT, amount: 88}
+        reward:
+        - {type: TNT, amount: 1}
+      offer2:
+        name: §6传送球
+        row: 3
+        column: 8
+        price:
+        - {type: DIAMOND, amount: 5}
+        reward:
+        - type: ENDER_PEARL
+          amount: 1
+          meta:
+            ==: ItemMeta
+            meta-type: UNSPECIFIC
+            display-name: §6传送球
+            lore: [§7偷偷地搞事吧]
+  drinks:
+    row: 1
+    column: 8
+    item: POTION
+    name: '&f药水'
+    lore: ['&7嗑药!做一回真男人']
+    offers:
+      offer1:
+        name: §f药水
+        row: 3
+        column: 2
+        price:
+        - {type: GOLD_INGOT, amount: 3}
+        reward:
+        - {type: POTION, amount: 1, damage: 8197}
+      offer2:
+        name: §f药水
+        row: 3
+        column: 3
+        price:
+        - {type: GOLD_INGOT, amount: 5}
+        reward:
+        - {type: POTION, amount: 1, damage: 8229}
+      offer3:
+        name: §f药水
+        row: 3
+        column: 4
+        price:
+        - {type: GOLD_INGOT, amount: 7}
+        reward:
+        - {type: POTION, amount: 1, damage: 8194}
+      offer4:
+        name: §f药水
+        row: 3
+        column: 5
+        price:
+        - {type: GOLD_INGOT, amount: 8}
+        - {type: IRON_INGOT, amount: 8}
+        reward:
+        - {type: POTION, amount: 1, damage: 8235}
+      offer5:
+        name: §f药水
+        row: 3
+        column: 6
+        price:
+        - {type: DIAMOND, amount: 1}
+        reward:
+        - {type: POTION, amount: 1, damage: 8201}
+      offer6:
+        name: §f药水
+        row: 3
+        column: 7
+        price:
+        - {type: DIAMOND, amount: 3}
+        reward:
+        - {type: POTION, amount: 1, damage: 8193}

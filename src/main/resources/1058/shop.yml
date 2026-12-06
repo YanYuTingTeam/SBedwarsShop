@@ -1,0 +1,497 @@
+# SBedwarsShop 商店配置 (结构与 BedWars1058 的 shop.yml 一致, 可直接照搬修改)
+#
+# 通用字段说明:
+#   category-slot: 分类按钮在商店主页的槽位 (0-53, 第一排 0-8, 第二排 9-17 ...)
+#   category-item: 分类按钮的图标 { material, data, amount, enchanted, name, lore }
+#   category-content.<key>.content-settings:
+#       content-slot: 商品在该页的槽位 (0-53)
+#       也可以不写 content-slot, 改成写 content-row 与 content-column (都从 1 开始)
+#       例如 content-row: 2 + content-column: 3 等价于槽位 19 (第 3 排第 4 列)
+#       is-permanent: 是否一次性购买后永久拥有 (护甲/工具等), 死后自动补发
+#       weight: 分类权重, 需要先买更小 weight 的商品才能买这个
+#   content-tiers.tierN:
+#       tier-settings: { cost: 价格, currency: iron/gold/diamond/emerald }
+#       tier-item: 商店里显示/预览用的物品 { material, data, amount, enchanted }
+#       buy-items.buy-itemN: 买到后实际给的东西 { material, amount, data, name, enchants, potion, auto-equip }
+#       buy-cmds: 可选, 买到后以玩家身份执行命令 { cmd1: "..." }
+#   每个分类内容还可以写 display-name / display-lore 自定义商店里的显示文字。
+
+shop-settings:
+  index-size: 54
+  back-slot: 49
+  back-item:
+    material: ARROW
+    name: "&c返回商店主页"
+    lore:
+      - "&7点击返回"
+  # 主页快捷购买栏: 直接写 "分类key.内容key" 与槽位
+  quick-buy:
+    slot1:
+      path: "blocks-category.wool"
+      slot: 28
+    slot2:
+      path: "melee-category.stone-sword"
+      slot: 29
+    slot3:
+      path: "armor-category.chainmail"
+      slot: 30
+    slot4:
+      path: "ranged-category.arrow"
+      slot: 31
+    slot5:
+      path: "potions-category.speed-potion"
+      slot: 32
+    slot6:
+      path: "utility-category.tnt"
+      slot: 33
+
+# ============================ 方块 ============================
+blocks-category:
+  category-slot: 10
+  category-item:
+    material: STAINED_CLAY
+    data: 1
+    name: "&6方块"
+    lore:
+      - "&7羊毛 / 黏土 / 玻璃 / 末地石"
+      - "&7梯子 / 木板 / 黑曜石"
+  category-content:
+    wool:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: false
+      display-name: "&f羊毛 &7x16"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: iron }
+          tier-item: { material: WOOL, data: 0, amount: 16 }
+          buy-items:
+            buy-item1: { material: WOOL, data: 0, amount: 16 }
+    clay:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: false
+      display-name: "&6硬化黏土 &7x16"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 12, currency: iron }
+          tier-item: { material: STAINED_CLAY, data: 1, amount: 16 }
+          buy-items:
+            buy-item1: { material: STAINED_CLAY, data: 1, amount: 16 }
+    glass:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: false
+      display-name: "&f玻璃 &7x4"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 12, currency: iron }
+          tier-item: { material: GLASS, data: 0, amount: 4 }
+          buy-items:
+            buy-item1: { material: GLASS, data: 0, amount: 4 }
+    endstone:
+      content-settings:
+        content-row: 2
+        content-column: 5
+        is-permanent: false
+      display-name: "&e末地石 &7x16"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 24, currency: iron }
+          tier-item: { material: ENDER_STONE, data: 0, amount: 16 }
+          buy-items:
+            buy-item1: { material: ENDER_STONE, data: 0, amount: 16 }
+    ladder:
+      content-settings:
+        content-row: 2
+        content-column: 6
+        is-permanent: false
+      display-name: "&6梯子 &7x16"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: iron }
+          tier-item: { material: LADDER, data: 0, amount: 16 }
+          buy-items:
+            buy-item1: { material: LADDER, data: 0, amount: 16 }
+    wood:
+      content-settings:
+        content-row: 2
+        content-column: 7
+        is-permanent: false
+      display-name: "&6木板 &7x16"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: gold }
+          tier-item: { material: WOOD, data: 0, amount: 16 }
+          buy-items:
+            buy-item1: { material: WOOD, data: 0, amount: 16 }
+    obsidian:
+      content-settings:
+        content-row: 3
+        content-column: 2
+        is-permanent: false
+      display-name: "&5黑曜石 &7x4"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: emerald }
+          tier-item: { material: OBSIDIAN, data: 0, amount: 4 }
+          buy-items:
+            buy-item1: { material: OBSIDIAN, data: 0, amount: 4 }
+
+# ============================ 近战 ============================
+melee-category:
+  category-slot: 11
+  category-item:
+    material: GOLD_SWORD
+    name: "&c近战武器"
+    lore:
+      - "&7石剑 / 铁剑 / 钻石剑"
+      - "&7击退木棍"
+  category-content:
+    stone-sword:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: true
+      display-name: "&f石剑"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 10, currency: iron }
+          tier-item: { material: STONE_SWORD, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: STONE_SWORD, data: 0, amount: 1 }
+    iron-sword:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: true
+      display-name: "&f铁剑"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 7, currency: gold }
+          tier-item: { material: IRON_SWORD, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: IRON_SWORD, data: 0, amount: 1 }
+    diamond-sword:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: true
+      display-name: "&b钻石剑"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: emerald }
+          tier-item: { material: DIAMOND_SWORD, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: DIAMOND_SWORD, data: 0, amount: 1 }
+    stick:
+      content-settings:
+        content-row: 2
+        content-column: 5
+        is-permanent: true
+      display-name: "&6击退木棍"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 10, currency: gold }
+          tier-item: { material: STICK, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: STICK, data: 0, amount: 1, enchants: "KNOCKBACK 1" }
+
+# ============================ 护甲 ============================
+armor-category:
+  category-slot: 12
+  category-item:
+    material: CHAINMAIL_BOOTS
+    name: "&b护甲"
+    lore:
+      - "&7锁链 / 铁 / 钻石 套装"
+      - "&7包含头盔、胸甲、护腿、靴子"
+  category-content:
+    chainmail:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: true
+      display-name: "&7锁链套装"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 40, currency: iron }
+          tier-item: { material: CHAINMAIL_BOOTS, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: CHAINMAIL_HELMET, data: 0, amount: 1, auto-equip: true }
+            buy-item2: { material: CHAINMAIL_CHESTPLATE, data: 0, amount: 1, auto-equip: true }
+            buy-item3: { material: CHAINMAIL_LEGGINGS, data: 0, amount: 1, auto-equip: true }
+            buy-item4: { material: CHAINMAIL_BOOTS, data: 0, amount: 1, auto-equip: true }
+    iron-armor:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: true
+      display-name: "&f铁套装"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 12, currency: gold }
+          tier-item: { material: IRON_BOOTS, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: IRON_HELMET, data: 0, amount: 1, auto-equip: true }
+            buy-item2: { material: IRON_CHESTPLATE, data: 0, amount: 1, auto-equip: true }
+            buy-item3: { material: IRON_LEGGINGS, data: 0, amount: 1, auto-equip: true }
+            buy-item4: { material: IRON_BOOTS, data: 0, amount: 1, auto-equip: true }
+    diamond-armor:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: true
+      display-name: "&b钻石套装"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 6, currency: emerald }
+          tier-item: { material: DIAMOND_BOOTS, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: DIAMOND_HELMET, data: 0, amount: 1, auto-equip: true }
+            buy-item2: { material: DIAMOND_CHESTPLATE, data: 0, amount: 1, auto-equip: true }
+            buy-item3: { material: DIAMOND_LEGGINGS, data: 0, amount: 1, auto-equip: true }
+            buy-item4: { material: DIAMOND_BOOTS, data: 0, amount: 1, auto-equip: true }
+
+# ============================ 工具 ============================
+tools-category:
+  category-slot: 13
+  category-item:
+    material: STONE_PICKAXE
+    name: "&a工具"
+    lore:
+      - "&7剪刀 / 镐子 / 斧头"
+      - "&7可逐级升级"
+  category-content:
+    shears:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: true
+      display-name: "&f剪刀"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 20, currency: iron }
+          tier-item: { material: SHEARS, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: SHEARS, data: 0, amount: 1 }
+    pickaxe:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: true
+      display-name: "&f镐子"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 10, currency: iron }
+          tier-item: { material: WOOD_PICKAXE, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: WOOD_PICKAXE, data: 0, amount: 1 }
+        tier2:
+          tier-settings: { cost: 10, currency: iron }
+          tier-item: { material: IRON_PICKAXE, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: IRON_PICKAXE, data: 0, amount: 1, enchants: "DIG_SPEED 2" }
+        tier3:
+          tier-settings: { cost: 3, currency: gold }
+          tier-item: { material: GOLD_PICKAXE, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: GOLD_PICKAXE, data: 0, amount: 1, enchants: "DIG_SPEED 3,DAMAGE_ALL 2" }
+        tier4:
+          tier-settings: { cost: 6, currency: gold }
+          tier-item: { material: DIAMOND_PICKAXE, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: DIAMOND_PICKAXE, data: 0, amount: 1, enchants: "DIG_SPEED 3" }
+    axe:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: true
+      display-name: "&f斧头"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 10, currency: iron }
+          tier-item: { material: WOOD_AXE, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: WOOD_AXE, data: 0, amount: 1 }
+        tier2:
+          tier-settings: { cost: 10, currency: iron }
+          tier-item: { material: IRON_AXE, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: IRON_AXE, data: 0, amount: 1, enchants: "DIG_SPEED 1" }
+        tier3:
+          tier-settings: { cost: 3, currency: gold }
+          tier-item: { material: GOLD_AXE, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: GOLD_AXE, data: 0, amount: 1, enchants: "DIG_SPEED 2" }
+        tier4:
+          tier-settings: { cost: 6, currency: gold }
+          tier-item: { material: DIAMOND_AXE, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: DIAMOND_AXE, data: 0, amount: 1, enchants: "DIG_SPEED 3" }
+
+# ============================ 远程 ============================
+ranged-category:
+  category-slot: 14
+  category-item:
+    material: BOW
+    name: "&e远程武器"
+    lore:
+      - "&7弓箭 / 强化弓"
+  category-content:
+    arrow:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: false
+      display-name: "&f箭 &7x8"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 2, currency: gold }
+          tier-item: { material: ARROW, data: 0, amount: 8 }
+          buy-items:
+            buy-item1: { material: ARROW, data: 0, amount: 8 }
+    bow1:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: true
+      display-name: "&f弓"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 12, currency: gold }
+          tier-item: { material: BOW, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: BOW, data: 0, amount: 1 }
+    bow2:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: true
+      display-name: "&e力量 I 弓"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 24, currency: gold }
+          tier-item: { material: BOW, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: BOW, data: 0, amount: 1, enchants: "ARROW_DAMAGE 1" }
+    bow3:
+      content-settings:
+        content-row: 2
+        content-column: 5
+        is-permanent: true
+      display-name: "&d力量 I 冲击 I 弓"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 6, currency: emerald }
+          tier-item: { material: BOW, data: 0, amount: 1, enchanted: true }
+          buy-items:
+            buy-item1: { material: BOW, data: 0, amount: 1, enchants: "ARROW_DAMAGE 1,ARROW_KNOCKBACK 1" }
+
+# ============================ 药水 ============================
+potions-category:
+  category-slot: 15
+  category-item:
+    material: POTION
+    data: 0
+    name: "&d药水"
+    lore:
+      - "&7速度 / 跳跃提升 / 隐身"
+  category-content:
+    speed-potion:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: false
+      display-name: "&b速度药水"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 1, currency: emerald }
+          tier-item: { material: POTION, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: POTION, data: 0, amount: 1, potion: "SPEED 45 1" }
+    jump-potion:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: false
+      display-name: "&a跳跃提升药水"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 1, currency: emerald }
+          tier-item: { material: POTION, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: POTION, data: 0, amount: 1, potion: "JUMP 45 4" }
+    invis-potion:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: false
+      display-name: "&7隐身药水"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 2, currency: emerald }
+          tier-item: { material: POTION, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: POTION, data: 0, amount: 1, potion: "INVISIBILITY 30 0" }
+
+# ============================ 实用 ============================
+utility-category:
+  category-slot: 16
+  category-item:
+    material: TNT
+    name: "&c实用道具"
+    lore:
+      - "&7TNT / 水桶 / 金苹果"
+  category-content:
+    tnt:
+      content-settings:
+        content-row: 2
+        content-column: 2
+        is-permanent: false
+      display-name: "&cTNT"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: gold }
+          tier-item: { material: TNT, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: TNT, data: 0, amount: 1 }
+    water-bucket:
+      content-settings:
+        content-row: 2
+        content-column: 3
+        is-permanent: false
+      display-name: "&b水桶"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: iron }
+          tier-item: { material: WATER_BUCKET, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: WATER_BUCKET, data: 0, amount: 1 }
+    golden-apple:
+      content-settings:
+        content-row: 2
+        content-column: 4
+        is-permanent: false
+      display-name: "&6金苹果"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 3, currency: gold }
+          tier-item: { material: GOLDEN_APPLE, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: GOLDEN_APPLE, data: 0, amount: 1 }
+    ender-pearl:
+      content-settings:
+        content-row: 2
+        content-column: 5
+        is-permanent: false
+      display-name: "&5末影珍珠"
+      content-tiers:
+        tier1:
+          tier-settings: { cost: 4, currency: emerald }
+          tier-item: { material: ENDER_PEARL, data: 0, amount: 1 }
+          buy-items:
+            buy-item1: { material: ENDER_PEARL, data: 0, amount: 1 }

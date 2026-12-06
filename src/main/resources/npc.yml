@@ -1,0 +1,39 @@
+# SBedwarsShop / 商店 NPC 配置
+#
+# 这里按"地图 + NPC 编号"单独配置每个商店村民。
+# - 地图名: 必须和 /bw 里的地图名完全一致(区分大小写无所谓, 但要写对字)
+# - NPC 编号: 从 1 开始, 顺序 = 该地图 BedWars 配置里商店(stores)的顺序
+#   想确认编号, 可以把 config.yml 的 debug-dump 打开, 进游戏后看商店列表顺序,
+#   或者按你放置商店的先后顺序数。
+#
+# 每个 NPC 可用的键:
+#   stationary:   true / false   是否固定不动(关闭 AI)
+#   invulnerable: true / false   是否无敌(打不掉)
+#   upside-down:  true / false   是否倒立(原版 Dinnerbone 彩蛋, 整个模型上下颠倒)
+#   custom-name:  '文字'         自定义名字(留空 = 不显示名字; 倒立时名字会被隐藏)
+#
+# 查找顺序: maps.<地图>.<编号>  ->  maps.<地图>.default  ->  config.yml 里的 npc 全局值
+# 也就是说, 只为某一两个 NPC 单独写就行, 其余自动沿用 default / 全局.
+
+maps:
+  # 示例, 地图名照抄你的地图
+  '运输小队':
+    # 这张图所有 NPC 的默认值(不写就沿用 config.yml 的 npc 段)
+    default:
+      stationary: true
+      invulnerable: true
+      upside-down: false
+      custom-name: ''
+    # 第 1 个商店 NPC: 倒立 + 名字
+    1:
+      upside-down: true
+      custom-name: '&e道具商店'
+    # 第 2 个商店 NPC: 正常站立
+    2:
+      upside-down: false
+      custom-name: '&b装备商店'
+
+  # 另一张地图: 全部 NPC 都倒立
+  # '沙漠':
+  #   default:
+  #     upside-down: true
