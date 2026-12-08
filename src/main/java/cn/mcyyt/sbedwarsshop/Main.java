@@ -98,9 +98,11 @@ public class Main extends JavaPlugin {
         }
         try {
             reloadConfig();
+            ShopNpcManager.clear();
             ShopConfig.specialLoaded = false;
             shopConfig.load();
             ShopConfig.tryLoadSpecial(this, getDataFolder());
+            ShopNpcManager.tick();
             sender.sendMessage(Util.color(ShopConfig.lang("command.reloaded", "&a配置已重新加载")));
         } catch (Throwable t) {
             sender.sendMessage(Util.color("&c重新加载失败: " + t));

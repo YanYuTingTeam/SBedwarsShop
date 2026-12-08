@@ -54,42 +54,41 @@ public final class NpcConfig {
     }
 
     private static Boolean read(String mapName, int npcIndex, String key) {
-        String single = path(mapName, npcIndex, key);
-        if (single != null && yml.isBoolean(single)) {
-            return yml.getBoolean(single);
+        ConfigurationSection mapSec = mapSection(mapName);
+        if (mapSec == null) {
+            return null;
         }
-        String def = "maps." + quote(mapName) + ".default." + key;
-        if (yml.isBoolean(def)) {
-            return yml.getBoolean(def);
+        ConfigurationSection npcSec = mapSec.getConfigurationSection(String.valueOf(npcIndex));
+        if (npcSec != null && npcSec.isBoolean(key)) {
+            return npcSec.getBoolean(key);
+        }
+        ConfigurationSection defSec = mapSec.getConfigurationSection("default");
+        if (defSec != null && defSec.isBoolean(key)) {
+            return defSec.getBoolean(key);
         }
         return null;
     }
 
     private static String readText(String mapName, int npcIndex, String key) {
-        String single = path(mapName, npcIndex, key);
-        if (single != null && yml.isString(single)) {
-            return yml.getString(single);
+        ConfigurationSection mapSec = mapSection(mapName);
+        if (mapSec == null) {
+            return null;
         }
-        String def = "maps." + quote(mapName) + ".default." + key;
-        if (yml.isString(def)) {
-            return yml.getString(def);
+        ConfigurationSection npcSec = mapSec.getConfigurationSection(String.valueOf(npcIndex));
+        if (npcSec != null && npcSec.isString(key)) {
+            return npcSec.getString(key);
+        }
+        ConfigurationSection defSec = mapSec.getConfigurationSection("default");
+        if (defSec != null && defSec.isString(key)) {
+            return defSec.getString(key);
         }
         return null;
     }
 
-    private static String path(String mapName, int npcIndex, String key) {
-        ConfigurationSection mapSection = mapSection(mapName);
-        if (mapSection == null) {
-            return null;
-        }
-        ConfigurationSection npcSection = mapSection.getConfigurationSection(String.valueOf(npcIndex));
-        if (npcSection == null) {
-            return null;
-        }
-        return npcSection.contains(key) ? "maps." + quote(mapName) + "." + npcIndex + "." + key : null;
-    }
-
     private static ConfigurationSection mapSection(String mapName) {
+        if (mapName == null) {
+            return null;
+        }
         ConfigurationSection maps = yml.getConfigurationSection("maps");
         if (maps == null) {
             return null;
@@ -100,9 +99,5 @@ public final class NpcConfig {
             }
         }
         return null;
-    }
-
-    private static String quote(String name) {
-        return "'" + name.replace("'", "''") + "'";
     }
 }
