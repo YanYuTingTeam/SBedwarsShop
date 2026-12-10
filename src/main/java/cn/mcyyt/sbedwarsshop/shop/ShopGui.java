@@ -278,6 +278,8 @@ public final class ShopGui {
         String status;
         if (content.isMaxed(cache)) {
             status = ShopConfig.lang("shop.item.maxed", "&a已购买最高等级");
+        } else if (!canBuyWeight(content, cache)) {
+            status = ShopConfig.lang("shop.message.weight", "&c请先购买前置商品");
         } else if (canAfford) {
             status = ShopConfig.lang("shop.status.can-buy", "&a可以购买");
         } else {
@@ -550,7 +552,7 @@ public final class ShopGui {
             Sounds.insufficient(player);
             return false;
         }
-        if (content.getWeight() > cache.getWeight(content.getCategoryKey())) {
+        if (!canBuyWeight(content, cache)) {
             player.sendMessage(Util.color(ShopConfig.lang("shop.message.weight", "&c请先购买前置商品")));
             Sounds.insufficient(player);
             return false;
@@ -584,16 +586,25 @@ public final class ShopGui {
             Sounds.insufficient(player);
             return false;
         }
-        if (!pay(player, tier, times)) {
-            return false;
+        Map<BuyItem, ItemStack> replacements = new HashMap<>();
+        if (Bukkit.getPluginManager().isPluginEnabled("SBedwarsItem")) {
+            for (BuyItem buyItem : tier.getBuyItems()) {
+                String id = ShopConfig.ITEM_REPLACEMENTS.get(buyItem.getMaterial().toUpperCase(java.util.Locale.ROOT));
+                if (id == null) continue;
+                ItemStack replacement = RelShopLoader.buildExternalItem(id, buyItem.getAmount() * times);
+                if (replacement == null) {
+                    player.sendMessage(Util.color(ShopConfig.lang("shop.message.item-unavailable", "&c该道具当前不可购买")));
+                    return false;
+                }
+                replacements.put(buyItem, replacement);
+            }
         }
+        if (!pay(player, tier, times)) return false;
 
         for (BuyItem buyItem : tier.getBuyItems()) {
-            // item-replacements: 把原版物品换成 SBedwarsItem 的道具(例如 TNT -> auto_tnt)
-            String replacement = ShopConfig.ITEM_REPLACEMENTS.get(buyItem.getMaterial().toUpperCase(java.util.Locale.ROOT));
-            if (replacement != null && Bukkit.getPluginManager().isPluginEnabled("SBedwarsItem")) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
-                        "sbwitem give " + player.getName() + " " + replacement + " " + (buyItem.getAmount() * times));
+            ItemStack replacement = replacements.get(buyItem);
+            if (replacement != null) {
+                BuyItem.giveToInventory(player, replacement);
             } else {
                 for (int i = 0; i < times; i++) {
                     buyItem.give(player, content.isPermanent());
@@ -605,7 +616,9 @@ public final class ShopGui {
         }
 
         cache.setTier(content.getPath(), cache.getTier(content.getPath()) + 1);
-        cache.setWeight(content.getCategoryKey(), Math.max(cache.getWeight(content.getCategoryKey()), content.getWeight()));
+        if (!cache.hasReachedWeight(content.getCategoryKey(), content.getWeight())) {
+            cache.setWeight(content.getCategoryKey(), content.getWeight());
+        }
         if (content.isPermanent()) {
             cache.addPermanent(content.getPath());
         }
@@ -619,6 +632,16 @@ public final class ShopGui {
                     "{item}", displayName == null || displayName.isEmpty() ? content.getKey() : displayName)));
         }
         Sounds.bought(player);
+        return true;
+    }
+
+    private static boolean canBuyWeight(CategoryContent content, ShopCache cache) {
+        for (CategoryContent other : ShopConfig.CONTENT_BY_PATH.values()) {
+            if (other.getCategoryKey().equals(content.getCategoryKey()) && other.getWeight() < content.getWeight()
+                    && !cache.hasReachedWeight(content.getCategoryKey(), other.getWeight())) {
+                return false;
+            }
+        }
         return true;
     }
 

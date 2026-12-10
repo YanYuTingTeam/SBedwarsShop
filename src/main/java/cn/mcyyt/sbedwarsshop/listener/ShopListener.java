@@ -126,8 +126,7 @@ public class ShopListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onGameEnd(BedwarsGameEndEvent event) {
-        ShopCache.clearAll();
-        ShopNpcManager.clear();
+        ShopCache.clearGame(event.getGame());
     }
 
     /* ------------------------------------------------------------------ */

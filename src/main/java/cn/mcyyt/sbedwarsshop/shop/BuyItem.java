@@ -139,7 +139,7 @@ public class BuyItem {
         if (autoEquip) {
             equip(player, item);
         } else {
-            player.getInventory().addItem(item);
+            giveToInventory(player, item);
         }
         player.updateInventory();
     }
@@ -155,7 +155,13 @@ public class BuyItem {
         } else if (type.endsWith("_BOOTS")) {
             player.getInventory().setBoots(item);
         } else {
-            player.getInventory().addItem(item);
+            giveToInventory(player, item);
+        }
+    }
+
+    static void giveToInventory(Player player, ItemStack item) {
+        for (ItemStack overflow : player.getInventory().addItem(item).values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), overflow);
         }
     }
 }

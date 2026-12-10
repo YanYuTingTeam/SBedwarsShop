@@ -3,6 +3,7 @@ package cn.mcyyt.sbedwarsshop.shop;
 import cn.mcyyt.sbedwarsshop.Main;
 import cn.mcyyt.sbedwarsshop.ShopConfig;
 import cn.mcyyt.sbedwarsshop.util.Util;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -10,6 +11,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionData;
 import org.bukkit.potion.PotionType;
 
@@ -190,7 +192,7 @@ public final class RelShopLoader {
         // 可选: require-item 指定需要的道具 id, 没有安装对应插件/道具时直接跳过这个商品
         String requireItem = offer.getString("require-item", offer.getString("require-style"));
         if (requireItem != null && !requireItem.isEmpty()) {
-            if (!hasExternalItem(requireItem)) {
+            if (externalItem(requireItem) == null) {
                 return null;
             }
         }
@@ -255,15 +257,26 @@ public final class RelShopLoader {
     }
 
     /**
-     * 检查 SBedwarsItem 里是否存在指定道具(反射, 没装插件时返回 false).
+     * 从已启用的 SBedwarsItem 注册表读取道具.
      */
-    private static boolean hasExternalItem(String id) {
+    private static Object externalItem(String id) {
+        Plugin plugin = Bukkit.getPluginManager().getPlugin("SBedwarsItem");
+        if (plugin == null || !plugin.isEnabled()) return null;
         try {
-            Class<?> items = Class.forName("cn.mcyyt.sbedwarsitem.item.Items");
-            Object value = items.getMethod("get", String.class).invoke(null, id);
-            return value != null;
-        } catch (Throwable ignored) {
-            return false;
+            Class<?> items = Class.forName("cn.mcyyt.sbedwarsitem.item.Items", true, plugin.getClass().getClassLoader());
+            return items.getMethod("get", String.class).invoke(null, id);
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+            return null;
+        }
+    }
+
+    static ItemStack buildExternalItem(String id, int amount) {
+        Object item = externalItem(id);
+        if (item == null) return null;
+        try {
+            return (ItemStack) item.getClass().getMethod("createItem", int.class).invoke(item, amount);
+        } catch (ReflectiveOperationException | LinkageError ex) {
+            return null;
         }
     }
 
